@@ -48,14 +48,30 @@ mpremote run ejercicios/archivo.py
 ## 3. Terminar de trabajar (guardar en GitHub)
 
 ```bash
+git status
 git add .
-git commit -m "Descripción corta del cambio"
+git commit -m "tipo: descripción corta"
 git push
 ```
 
 > **Siempre `git push` al terminar**, para tenerlo en la otra computadora.
 
-Ver qué cambió antes de guardar: `git status`
+### Mensajes de commit (Conventional Commits)
+
+Formato: `tipo: descripción en imperativo, sin punto final`
+
+| Tipo | Cuándo | Ejemplo |
+|---|---|---|
+| `feat` | Algo nuevo | `feat: agrega ejercicio 3 de figuras` |
+| `fix` | Corriges un error | `fix: corrige ciclo infinito en desplazar_derecha` |
+| `docs` | Documentación | `docs: actualiza guía con flujo de Git` |
+| `refactor` | Mejor código, mismo resultado | `refactor: extrae limpiar_pantalla como función` |
+| `style` | Solo formato | `style: aplica ruff format a ejercicios` |
+| `chore` | Dependencias o configuración | `chore: actualiza requirements.txt` |
+
+- Tipo en minúsculas, seguido de `: `.
+- Un commit por cada cambio lógico. Si hiciste dos cosas distintas, haz dos commits (`git add archivo` para agregar solo uno).
+- Ver el historial: `git log --oneline`
 
 ---
 
@@ -105,6 +121,9 @@ Si instalas un paquete nuevo, actualiza la lista y súbela:
 
 ```bash
 python -m pip freeze > requirements.txt
+git add requirements.txt
+git commit -m "chore: actualiza requirements.txt"
+git push
 ```
 
 ---
